@@ -131,16 +131,16 @@
                 </div>
 
                 <!-- Admin Suite Trigger (Strictly visible ONLY for Logged-In Admins/Co-Admins) -->
-        <button onclick="toggleAdminPanel()" id="admin-badge-btn" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-300 bg-slate-800/80 border-slate-700 text-slate-300 hover:border-brand-500 hover:text-white">
-            <i class="fa-solid fa-shield-halved text-brand-500"></i>
-            <span class="hidden sm:inline" id="admin-btn-label">Admin Studio</span>
-        </button>
+                <button onclick="toggleAdminPanel()" id="admin-badge-btn" class="hidden flex items-center space-x-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-all duration-300 bg-slate-800/80 border-slate-700 text-slate-300 hover:border-brand-500 hover:text-white">
+                    <i class="fa-solid fa-shield-halved text-brand-500"></i>
+                    <span class="hidden sm:inline" id="admin-btn-label">Admin Studio</span>
+                </button>
 
-        <!-- Profile & Login Dropdown -->
+                <!-- Profile & Login Dropdown -->
                 <div class="relative">
                     <button onclick="toggleProfileMenu()" class="flex items-center space-x-2 focus:outline-none group">
-                        <div id="profile-avatar" class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-600 to-indigo-600 flex items-center justify-center font-bold text-white text-sm shadow-md ring-2 ring-brand-500/50 group-hover:ring-brand-500 transition-all">
-                            A
+                        <div id="profile-avatar" class="w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-slate-400 text-sm shadow-md group-hover:border-brand-500 transition-all">
+                            <i class="fa-solid fa-user"></i>
                         </div>
                         <i class="fa-solid fa-chevron-down text-slate-400 text-xs group-hover:text-white transition-colors"></i>
                     </button>
@@ -149,15 +149,15 @@
                         <div class="px-4 py-3 border-b border-slate-800/80 flex items-center justify-between">
                             <div>
                                 <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Logged In As</p>
-                                <p id="current-user-display" class="text-sm font-bold text-white truncate">Admin Master</p>
+                                <p id="current-user-display" class="text-sm font-bold text-white truncate">Not Signed In</p>
                             </div>
-                            <span id="user-role-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-600/30 text-brand-400 border border-brand-500/30">
-                                ADMIN
+                            <span id="user-role-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-500 border border-slate-700">
+                                GUEST
                             </span>
                         </div>
                         
                         <div class="py-1">
-                            <p class="px-4 py-1.5 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Quick Switch Account</p>
+                            <p class="px-4 py-1.5 text-[10px] font-bold text-slate-500 uppercase tracking-wider">Select Account Profile</p>
                             <button onclick="switchProfile('Admin Master', 'A', 'admin')" class="w-full text-left px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white flex items-center justify-between">
                                 <span class="flex items-center"><i class="fa-solid fa-user-shield text-brand-500 mr-2.5"></i> Admin Master</span>
                                 <span class="text-[10px] bg-brand-600/30 text-brand-400 px-1.5 py-0.5 rounded font-semibold">Admin</span>
@@ -172,21 +172,15 @@
                             </button>
                             <button onclick="switchProfile('Guest Viewer', 'G', 'viewer')" class="w-full text-left px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800/80 hover:text-white flex items-center justify-between">
                                 <span class="flex items-center"><i class="fa-solid fa-user text-sky-400 mr-2.5"></i> Guest Viewer</span>
-                                <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">Guest</span>
+                                <span class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">Viewer</span>
                             </button>
                         </div>
 
-                        <div class="border-t border-slate-800/80 pt-1 mt-1 px-4 py-2 space-y-2">
-                            <button onclick="openLoginModal()" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-all flex items-center justify-center space-x-2 border border-slate-700">
-                                <i class="fa-solid fa-right-to-bracket text-brand-500"></i>
-                                <span>Sign In / Change Login</span>
+                        <div id="sign-out-container" class="hidden border-t border-slate-800/80 pt-1 mt-1 px-4 py-2">
+                            <button onclick="signOutAccount()" class="w-full py-2 rounded-xl bg-red-950/40 hover:bg-red-900/60 text-red-400 border border-red-800/40 text-xs font-bold transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                                <span>Sign Out</span>
                             </button>
-                            <div class="flex items-center justify-between pt-1">
-                                <span class="text-xs text-slate-400">Subscription:</span>
-                                <span onclick="toggleSubscriptionStatus()" id="sub-status-badge" class="cursor-pointer text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30 hover:bg-brand-500 hover:text-white transition-all">
-                                    HIPPO PREMIUM
-                                </span>
-                            </div>
                         </div>
                     </div>
                 </div>
@@ -385,12 +379,6 @@
 
         <!-- Video Player Viewport -->
         <div class="relative flex-grow flex items-center justify-center w-full max-w-6xl mx-auto p-2 sm:p-6">
-            <!-- Loading Spinner -->
-            <div id="player-loader" class="hidden absolute flex flex-col items-center justify-center space-y-3 z-30">
-                <div class="w-12 h-12 border-4 border-brand-600 border-t-transparent rounded-full animate-spin"></div>
-                <span class="text-xs font-bold text-slate-300">Loading Stream...</span>
-            </div>
-
             <!-- HTML5 Direct Video Player -->
             <video id="html5-player" controls autoplay class="w-full max-h-[75vh] rounded-2xl shadow-2xl bg-black hidden">
                 <source id="video-source" src="" type="video/mp4">
@@ -411,7 +399,7 @@
         </div>
     </div>
 
-    <!-- 3. LOGIN & ACCOUNT AUTHENTICATION MODAL -->
+    <!-- 3. PROFILE SIGN IN MODAL -->
     <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xl flex items-center justify-center p-4">
         <div class="bg-dark-900 border border-slate-800 rounded-3xl w-full max-w-md shadow-2xl p-6 sm:p-8 relative overflow-hidden space-y-6">
             <!-- Background Ambient Glow -->
@@ -424,8 +412,8 @@
                         <img src="hippo-pippo-logo.png" alt="Hippo Pippo Logo" class="w-full h-full object-cover">
                     </div>
                     <div>
-                        <h3 class="text-lg font-extrabold text-white">Hippo Pippo Login</h3>
-                        <p class="text-xs text-slate-400">Sign in to your streaming profile</p>
+                        <h3 class="text-lg font-extrabold text-white">Sign In Required</h3>
+                        <p class="text-xs text-slate-400">Select a profile to stream movies & videos</p>
                     </div>
                 </div>
                 <button onclick="closeLoginModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
@@ -433,14 +421,14 @@
                 </button>
             </div>
 
-            <!-- 1-Click Quick Login Presets -->
+            <!-- Profiles Grid -->
             <div class="space-y-2">
-                <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Select Account Profile</label>
+                <label class="text-xs font-bold text-slate-300 uppercase tracking-wider">Choose Account Profile</label>
                 <div class="grid grid-cols-2 gap-2.5">
                     <!-- Admin Master -->
-                    <button onclick="executeLogin('Admin Master', 'A', 'admin')" class="p-3 rounded-2xl bg-dark-950 border border-slate-800 hover:border-brand-500 hover:bg-dark-800 text-left transition-all group flex flex-col justify-between">
-                        <div class="flex items-center justify-between w-full mb-1">
-                            <span class="w-7 h-7 rounded-full bg-brand-600/20 text-brand-400 flex items-center justify-center text-xs font-bold">A</span>
+                    <button onclick="switchProfile('Admin Master', 'A', 'admin')" class="p-3.5 rounded-2xl bg-dark-950 border border-slate-800 hover:border-brand-500 hover:bg-dark-800 text-left transition-all group flex flex-col justify-between">
+                        <div class="flex items-center justify-between w-full mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-brand-600/20 text-brand-400 flex items-center justify-center text-xs font-extrabold">A</span>
                             <span class="text-[9px] bg-brand-600/30 text-brand-400 font-bold px-1.5 py-0.5 rounded">ADMIN</span>
                         </div>
                         <div>
@@ -450,9 +438,9 @@
                     </button>
 
                     <!-- Daniel (Co-Admin) -->
-                    <button onclick="executeLogin('Daniel (Co-Admin)', 'D', 'coadmin')" class="p-3 rounded-2xl bg-dark-950 border border-slate-800 hover:border-amber-500 hover:bg-dark-800 text-left transition-all group flex flex-col justify-between">
-                        <div class="flex items-center justify-between w-full mb-1">
-                            <span class="w-7 h-7 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs font-bold">D</span>
+                    <button onclick="switchProfile('Daniel (Co-Admin)', 'D', 'coadmin')" class="p-3.5 rounded-2xl bg-dark-950 border border-slate-800 hover:border-amber-500 hover:bg-dark-800 text-left transition-all group flex flex-col justify-between">
+                        <div class="flex items-center justify-between w-full mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs font-extrabold">D</span>
                             <span class="text-[9px] bg-amber-500/20 text-amber-300 font-bold px-1.5 py-0.5 rounded">CO-ADMIN</span>
                         </div>
                         <div>
@@ -462,9 +450,9 @@
                     </button>
 
                     <!-- Family Room -->
-                    <button onclick="executeLogin('Family Room', 'F', 'viewer')" class="p-3 rounded-2xl bg-dark-950 border border-slate-800 hover:border-emerald-500 hover:bg-dark-800 text-left transition-all group flex flex-col justify-between">
-                        <div class="flex items-center justify-between w-full mb-1">
-                            <span class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold">F</span>
+                    <button onclick="switchProfile('Family Room', 'F', 'viewer')" class="p-3.5 rounded-2xl bg-dark-950 border border-slate-800 hover:border-emerald-500 hover:bg-dark-800 text-left transition-all group flex flex-col justify-between">
+                        <div class="flex items-center justify-between w-full mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-extrabold">F</span>
                             <span class="text-[9px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">VIEWER</span>
                         </div>
                         <div>
@@ -474,68 +462,22 @@
                     </button>
 
                     <!-- Guest Viewer -->
-                    <button onclick="executeLogin('Guest Viewer', 'G', 'viewer')" class="p-3 rounded-2xl bg-dark-950 border border-slate-800 hover:border-sky-500 hover:bg-dark-800 text-left transition-all group flex flex-col justify-between">
-                        <div class="flex items-center justify-between w-full mb-1">
-                            <span class="w-7 h-7 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-bold">G</span>
+                    <button onclick="switchProfile('Guest Viewer', 'G', 'viewer')" class="p-3.5 rounded-2xl bg-dark-950 border border-slate-800 hover:border-sky-500 hover:bg-dark-800 text-left transition-all group flex flex-col justify-between">
+                        <div class="flex items-center justify-between w-full mb-2">
+                            <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs font-extrabold">G</span>
                             <span class="text-[9px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">GUEST</span>
                         </div>
                         <div>
                             <p class="text-xs font-bold text-white group-hover:text-sky-400">Guest Viewer</p>
-                            <p class="text-[10px] text-slate-400">Standard Access</p>
+                            <p class="text-[10px] text-slate-400">Standard Streaming</p>
                         </div>
                     </button>
                 </div>
             </div>
 
-            <!-- Custom Form Login (PIN / Passcode / Email) -->
-            <form onsubmit="handleFormLogin(event)" class="space-y-3 pt-2 border-t border-slate-800">
-                <p class="text-xs font-bold text-slate-300 uppercase tracking-wider">Or Login with Credentials</p>
-                
-                <div class="space-y-1">
-                    <label class="text-[11px] font-semibold text-slate-400">Account Username / Email</label>
-                    <input type="text" id="login-input-username" required placeholder="admin@hippopippo.com or Daniel" class="w-full bg-dark-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
-                </div>
-
-                <div class="space-y-1">
-                    <label class="text-[11px] font-semibold text-slate-400">Security Passcode / Password</label>
-                    <input type="password" id="login-input-pin" required placeholder="Enter password (e.g. Hippo for Admin)" class="w-full bg-dark-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
-                </div>
-
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-brand-700 to-brand-500 hover:brightness-110 text-white font-bold text-xs shadow-lg shadow-brand-600/30 transition-all">
-                    Sign In & Verify Account
-                </button>
-            </form>
-
-            <p class="text-[10px] text-center text-slate-500">
-                All video edits & additions sync in real-time across connected browsers.
+            <p class="text-[10px] text-center text-slate-500 pt-2 border-t border-slate-800">
+                Simply select your profile to watch unlimited streams instantly.
             </p>
-        </div>
-    </div>
-
-    <!-- 4. ADMIN PASSWORD VERIFICATION MODAL -->
-    <div id="password-modal" class="hidden fixed inset-0 z-[60] bg-black/90 backdrop-blur-2xl flex items-center justify-center p-4">
-        <div class="bg-dark-900 border border-brand-500/40 rounded-3xl w-full max-w-sm shadow-2xl p-6 relative overflow-hidden space-y-5 text-center">
-            <div class="w-14 h-14 rounded-2xl bg-brand-600/20 border border-brand-500/40 text-brand-500 flex items-center justify-center mx-auto shadow-lg shadow-brand-600/20">
-                <i class="fa-solid fa-lock text-2xl"></i>
-            </div>
-            
-            <div>
-                <h3 class="text-lg font-extrabold text-white">Admin Security Passcode</h3>
-                <p id="password-prompt-subtitle" class="text-xs text-slate-400 mt-1">Please enter the password to access Admin controls.</p>
-            </div>
-
-            <form onsubmit="handlePasswordSubmit(event)" class="space-y-4">
-                <input type="password" id="admin-passcode-input" required placeholder="Enter password..." class="w-full bg-dark-950 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-center text-white tracking-widest focus:outline-none focus:border-brand-500">
-                
-                <div class="flex items-center space-x-2">
-                    <button type="button" onclick="closePasswordModal()" class="w-1/2 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition-colors">
-                        Cancel
-                    </button>
-                    <button type="submit" class="w-1/2 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 hover:brightness-110 text-white font-bold text-xs shadow-lg shadow-brand-600/30 transition-all">
-                        Unlock Admin
-                    </button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -546,7 +488,7 @@
     <!-- ==================== FIREBASE REALTIME BACKEND SCRIPT ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // Firebase Configuration Guard
@@ -568,19 +510,18 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Application State
+        // Application State - DEFAULT TO UNAUTHENTICATED (NOT SIGNED IN)
         window.state = {
             videos: [],
-            currentUser: 'Guest Viewer',
-            userAvatar: 'G',
-            role: 'viewer', // Default to Guest Viewer (non-admin)
+            currentUser: null,
+            userAvatar: null,
+            role: null,
             isAdmin: false,
             coAdmins: ['Daniel (Primary Co-Admin)', 'Master Admin'],
             myFavorites: new Set(),
             searchQuery: '',
             selectedCategory: 'All',
             currentHeroId: null,
-            isSubscribed: true,
             myListOnly: false
         };
 
@@ -640,7 +581,7 @@
             }
         ];
 
-        // Global functions exposed to window
+        // Global Toast Notification
         window.showToast = function(message, type = 'info') {
             const container = document.getElementById('toast-container');
             if(!container) return;
@@ -669,90 +610,71 @@
             document.getElementById('login-modal').classList.add('hidden');
         };
 
-        window.openLoginModal = function() {
+        window.openLoginModal = function(promptText = null) {
             document.getElementById('profile-dropdown').classList.add('hidden');
             document.getElementById('login-modal').classList.remove('hidden');
+            if (promptText) {
+                window.showToast(promptText, 'info');
+            }
         };
 
-        window.pendingProfileSelection = null;
-
+        // Instant Profile Switch without Passwords
         window.switchProfile = function(name, avatar, role) {
             document.getElementById('profile-dropdown').classList.add('hidden');
-
-            if (role === 'admin' || role === 'coadmin') {
-                window.pendingProfileSelection = { name, avatar, role };
-                window.openPasswordModal(`Password required to log in as ${name}.`);
-                return;
-            }
+            window.closeLoginModal();
 
             window.state.currentUser = name;
             window.state.userAvatar = avatar;
             window.state.role = role;
-            window.state.isAdmin = false;
+            window.state.isAdmin = (role === 'admin' || role === 'coadmin');
+
             updateProfileUI();
-            window.showToast(`Switched account profile to: ${name}`);
+            window.showToast(`Signed in as: ${name}`, 'success');
         };
 
-        window.executeLogin = function(name, avatar, role) {
-            window.closeLoginModal();
-            window.switchProfile(name, avatar, role);
-        };
-
-        window.handleFormLogin = function(e) {
-            e.preventDefault();
-            const username = document.getElementById('login-input-username').value.trim();
-            const pin = document.getElementById('login-input-pin').value.trim();
-
-            if (!username) return;
-
-            const isReqAdmin = username.toLowerCase().includes('admin') || username.toLowerCase().includes('daniel');
+        window.signOutAccount = function() {
+            document.getElementById('profile-dropdown').classList.add('hidden');
             
-            if (isReqAdmin) {
-                if (pin === 'Hippo') {
-                    const roleName = username.toLowerCase().includes('daniel') ? 'Daniel (Co-Admin)' : 'Admin Master';
-                    const avatarChar = username.charAt(0).toUpperCase();
-                    const roleType = username.toLowerCase().includes('daniel') ? 'coadmin' : 'admin';
-                    
-                    window.state.currentUser = roleName;
-                    window.state.userAvatar = avatarChar;
-                    window.state.role = roleType;
-                    window.state.isAdmin = true;
-                    updateProfileUI();
-                    window.closeLoginModal();
-                    window.showToast(`Logged in successfully as ${roleName}!`, 'success');
-                } else {
-                    window.showToast('Invalid passcode! Use "Hippo" for Admin access.', 'error');
-                }
-            } else {
-                window.state.currentUser = username;
-                window.state.userAvatar = username.charAt(0).toUpperCase();
-                window.state.role = 'viewer';
-                window.state.isAdmin = false;
-                updateProfileUI();
-                window.closeLoginModal();
-                window.showToast(`Logged in as ${username}`, 'success');
-            }
+            window.state.currentUser = null;
+            window.state.userAvatar = null;
+            window.state.role = null;
+            window.state.isAdmin = false;
+
+            updateProfileUI();
+            window.showToast('Signed out of profile.', 'info');
         };
 
         function updateProfileUI() {
-            document.getElementById('profile-avatar').textContent = window.state.userAvatar;
-            document.getElementById('current-user-display').textContent = window.state.currentUser;
-            
+            const avatarEl = document.getElementById('profile-avatar');
+            const userDisplay = document.getElementById('current-user-display');
             const badge = document.getElementById('user-role-badge');
             const adminBtn = document.getElementById('admin-badge-btn');
-            
-            if (window.state.isAdmin) {
-                badge.textContent = window.state.role === 'admin' ? 'ADMIN' : 'CO-ADMIN';
-                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-brand-600/30 text-brand-400 border border-brand-500/30';
-                if(adminBtn) adminBtn.classList.remove('hidden');
-            } else {
-                badge.textContent = window.state.role === 'coadmin' ? 'CO-ADMIN' : (window.state.role === 'viewer' ? 'VIEWER' : 'GUEST');
-                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700';
-                if(adminBtn) adminBtn.classList.add('hidden');
-            }
+            const signOutBtn = document.getElementById('sign-out-container');
 
-            // Guard against admin panel remaining open when switching to viewer
-            if (!window.state.isAdmin) {
+            if (window.state.currentUser) {
+                avatarEl.className = "w-9 h-9 rounded-full bg-gradient-to-br from-brand-600 to-indigo-600 flex items-center justify-center font-bold text-white text-sm shadow-md ring-2 ring-brand-500/50";
+                avatarEl.innerHTML = window.state.userAvatar;
+                userDisplay.textContent = window.state.currentUser;
+                if (signOutBtn) signOutBtn.classList.remove('hidden');
+
+                if (window.state.isAdmin) {
+                    badge.textContent = window.state.role === 'admin' ? 'ADMIN' : 'CO-ADMIN';
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-brand-600/30 text-brand-400 border border-brand-500/30';
+                    if (adminBtn) adminBtn.classList.remove('hidden');
+                } else {
+                    badge.textContent = 'VIEWER';
+                    badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700';
+                    if (adminBtn) adminBtn.classList.add('hidden');
+                }
+            } else {
+                avatarEl.className = "w-9 h-9 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-slate-400 text-sm shadow-md";
+                avatarEl.innerHTML = '<i class="fa-solid fa-user"></i>';
+                userDisplay.textContent = 'Not Signed In';
+                badge.textContent = 'GUEST';
+                badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-slate-500 border border-slate-700';
+                if (adminBtn) adminBtn.classList.add('hidden');
+                if (signOutBtn) signOutBtn.classList.add('hidden');
+
                 const modal = document.getElementById('admin-modal');
                 if (modal && !modal.classList.contains('hidden')) {
                     modal.classList.add('hidden');
@@ -760,58 +682,9 @@
             }
         }
 
-        window.openPasswordModal = function(promptText = null) {
-            const sub = document.getElementById('password-prompt-subtitle');
-            if (sub) {
-                sub.textContent = promptText || 'Please enter the password to access Admin controls.';
-            }
-            document.getElementById('admin-passcode-input').value = '';
-            document.getElementById('password-modal').classList.remove('hidden');
-            setTimeout(() => {
-                document.getElementById('admin-passcode-input').focus();
-            }, 100);
-        };
-
-        window.closePasswordModal = function() {
-            document.getElementById('password-modal').classList.add('hidden');
-            window.pendingProfileSelection = null;
-        };
-
-        window.handlePasswordSubmit = function(e) {
-            e.preventDefault();
-            const pass = document.getElementById('admin-passcode-input').value.trim();
-
-            if (pass === 'Hippo') {
-                window.closePasswordModal();
-                if (window.pendingProfileSelection) {
-                    const { name, avatar, role } = window.pendingProfileSelection;
-                    window.state.currentUser = name;
-                    window.state.userAvatar = avatar;
-                    window.state.role = role;
-                    window.state.isAdmin = true;
-                    window.pendingProfileSelection = null;
-                    updateProfileUI();
-                    window.showToast(`Authenticated! Logged in as ${name}`, 'success');
-                } else {
-                    // Direct click on Admin Studio button when not authenticated yet
-                    window.state.isAdmin = true;
-                    if (window.state.role === 'viewer' || window.state.role === 'guest') {
-                        window.state.role = 'admin';
-                        window.state.currentUser = 'Admin Master';
-                        window.state.userAvatar = 'A';
-                    }
-                    updateProfileUI();
-                    window.toggleAdminPanel();
-                    window.showToast('Admin Access Granted!', 'success');
-                }
-            } else {
-                window.showToast('Incorrect password! Access denied.', 'error');
-            }
-        };
-
         window.toggleAdminPanel = function() {
             if (!window.state.isAdmin) {
-                window.openPasswordModal('Enter Admin password to access Studio Controls.');
+                window.openLoginModal('Admin profile required to access Studio.');
                 return;
             }
 
@@ -858,11 +731,9 @@
             const file = event.target.files[0];
             if (!file) return;
 
-            // Generate temporary Blob URL for playback / display
             const localBlobUrl = URL.createObjectURL(file);
             document.getElementById(targetInputId).value = localBlobUrl;
 
-            // Auto-fill title if empty and target is video
             if (targetInputId === 'v-videoUrl') {
                 const titleInput = document.getElementById('v-title');
                 if (!titleInput.value.trim()) {
@@ -878,7 +749,7 @@
         window.handleSaveVideo = async function(e) {
             e.preventDefault();
             if (!window.state.isAdmin) {
-                window.showToast('Unauthorized operation! Only admins can edit/add videos.', 'error');
+                window.showToast('Unauthorized operation! Sign in as Admin.', 'error');
                 return;
             }
 
@@ -914,8 +785,6 @@
                 window.showToast(editId ? 'Stream updated and synced across devices!' : 'New stream published live!', 'success');
             } catch (err) {
                 console.warn("Firestore Save Error (Using Local Fallback):", err);
-                
-                // Fallback local memory save when Firestore cloud write is blocked
                 if (videoData.isFeatured) {
                     window.state.videos.forEach(v => v.isFeatured = false);
                 }
@@ -1034,7 +903,13 @@
             `).join('');
         };
 
+        // MANDATORY SIGN-IN TO WATCH STREAMS
         window.playVideo = function(id) {
+            if (!window.state.currentUser) {
+                window.openLoginModal('Please sign in to a profile to watch streams.');
+                return;
+            }
+
             const v = window.state.videos.find(item => item.id === id);
             if (!v) return;
 
@@ -1084,6 +959,11 @@
         window.toggleFavorite = function(id, event) {
             if (event) event.stopPropagation();
 
+            if (!window.state.currentUser) {
+                window.openLoginModal('Please sign in to add videos to My Favorites.');
+                return;
+            }
+
             if (window.state.myFavorites.has(id)) {
                 window.state.myFavorites.delete(id);
                 window.showToast('Removed from My Favorites', 'info');
@@ -1096,6 +976,11 @@
         };
 
         window.toggleMyListOnly = function() {
+            if (!window.state.currentUser) {
+                window.openLoginModal('Please sign in to view your saved catalog.');
+                return;
+            }
+
             window.state.myListOnly = !window.state.myListOnly;
             const btn = document.getElementById('my-list-nav-btn');
             if (window.state.myListOnly) {
@@ -1135,20 +1020,6 @@
             window.state.myListOnly = false;
             document.getElementById('my-list-nav-btn').classList.remove('text-brand-500');
             renderApp();
-        };
-
-        window.toggleSubscriptionStatus = function() {
-            window.state.isSubscribed = !window.state.isSubscribed;
-            const badge = document.getElementById('sub-status-badge');
-            if (window.state.isSubscribed) {
-                badge.textContent = 'HIPPO PREMIUM';
-                badge.className = 'cursor-pointer text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-500/20 text-brand-400 border border-brand-500/30 hover:bg-brand-500 hover:text-white transition-all';
-                window.showToast('Subscription active: Hippo Premium', 'success');
-            } else {
-                badge.textContent = 'FREE TIER';
-                badge.className = 'cursor-pointer text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700 transition-all';
-                window.showToast('Switched to Free Tier', 'info');
-            }
         };
 
         window.copyShareLink = function() {
@@ -1378,7 +1249,6 @@
 
             const videosCol = collection(db, `artifacts/${appId}/public/data/videos`);
 
-            // Real-Time Cross-Device Synchronization Snapshot with Permission Fallback
             onSnapshot(videosCol, (snapshot) => {
                 if (snapshot.empty) {
                     defaultVideosSeed.forEach(async (item) => {
